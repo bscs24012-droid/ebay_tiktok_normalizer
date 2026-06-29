@@ -1,0 +1,51 @@
+{% extends 'normalizer/base.html' %}
+
+{% block title %}Search Results - eBay to TikTok Normalizer{% endblock %}
+
+{% block content %}
+<h2>🔍 Search Results for "{{ search_term }}"</h2>
+
+<div class="store-header">
+    <div class="store-info">
+        <p><strong>Total Products Found:</strong> {{ total_count|default:0 }}</p>
+        <p><strong>Source:</strong> {{ source|default:"eBay Search API" }}</p>
+    </div>
+    <div class="store-actions">
+        <a href="{% url 'normalizer:index' %}" class="btn">⬅️ Back to Search</a>
+    </div>
+</div>
+
+{% if products %}
+    <div class="product-grid">
+        {% for product in products %}
+            <div class="product-card">
+                <div class="product-image">
+                    {% if product.image %}
+                        <img src="{{ product.image }}" alt="{{ product.title }}" loading="lazy">
+                    {% else %}
+                        <div class="no-image">No Image</div>
+                    {% endif %}
+                </div>
+                <div class="product-info">
+                    <h4>{{ product.title|truncatechars:50 }}</h4>
+                    <div class="product-price">${{ product.price|floatformat:2 }} {{ product.currency }}</div>
+                    <div class="product-condition">{{ product.condition|default:"Condition not specified" }}</div>
+                    <div class="product-actions">
+                        <a href="{% url 'normalizer:product_detail' product.item_id %}" class="btn-small btn-primary">View Details</a>
+                        <a href="{{ product.url }}" target="_blank" class="btn-small">View on eBay</a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-error">
+        <strong>No products found.</strong>
+        <p>Try a different search term.</p>
+    </div>
+{% endif %}
+
+<div class="action-buttons">
+    <a href="{% url 'normalizer:index' %}" class="btn">⬅️ Back to Search</a>
+</div>
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends 'normalizer/base.html' %}
+
+{% block title %}Normalized Product - eBay to TikTok{% endblock %}
+
+{% block content %}
+<h2>🔄 Normalized for TikTok Shop</h2>
+
+<div class="product-header">
+    <h3>{{ product.title }}</h3>
+    <div class="price">💰 ${{ product.price.value|floatformat:2 }} {{ product.price.currency }}</div>
+    <div class="source-info"><small>Source: eBay | Item ID: {{ product.item_id }}</small></div>
+</div>
+
+{% if errors %}
+    <div class="alert alert-error">
+        <strong>❌ Errors:</strong>
+        <ul>
+            {% for error in errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+
+{% if warnings %}
+    <div class="alert alert-warning">
+        <strong>⚠️ Warnings:</strong>
+        <ul>
+            {% for warning in warnings %}
+                <li>{{ warning }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+
+<div class="normalized-data">
+    <h3>📋 TikTok Shop Product Data</h3>
+    
+    <div class="info-grid">
+        <div class="info-section">
+            <h4>Basic Information</h4>
+            <table>
+                <tr>
+                    <th>Product Name:</th>
+                    <td>{{ tiktok_product.name }}</td>
+                </tr>
+                <tr>
+                    <th>Brand:</th>
+                    <td>{{ tiktok_product.brand }}</td>
+                </tr>
+                <tr>
+                    <th>Category ID:</th>
+                    <td>{{ tiktok_product.category_id }}</td>
+                </tr>
+                <tr>
+                    <th>Price:</th>
+                    <td>${{ tiktok_product.price|floatformat:2 }} {{ tiktok_product.currency }}</td>
+                </tr>
+                <tr>
+                    <th>Stock:</th>
+                    <td>{{ tiktok_product.stock }}</td>
+                </tr>
+                <tr>
+                    <th>SKU:</th>
+                    <td>{{ tiktok_product.sku }}</td>
+                </tr>
+                <tr>
+                    <th>Condition:</th>
+                    <td>{{ tiktok_product.condition }}</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="info-section">
+            <h4>Attributes</h4>
+            {% if tiktok_product.attributes %}
+                <table>
+                    {% for key, value in tiktok_product.attributes.items %}
+                        <tr>
+                            <th>{{ key|title }}:</th>
+                            <td>{{ value }}</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            {% else %}
+                <p>No attributes available</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="info-section">
+        <h4>📝 Description</h4>
+        <div class="description">
+            {{ tiktok_product.description|linebreaks }}
+        </div>
+    </div>
+
+    <div class="info-section">
+        <h4>🖼️ Images ({{ tiktok_product.images|length }})</h4>
+        <div class="image-gallery">
+            {% for image in tiktok_product.images %}
+                <div class="image-item">
+                    <img src="{{ image }}" alt="Product image {{ forloop.counter }}" loading="lazy">
+                </div>
+            {% empty %}
+                <p>No images available</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="info-section">
+        <h4>📦 Shipping Info</h4>
+        <table>
+            <tr>
+                <th>Weight:</th>
+                <td>{{ tiktok_product.shipping.weight }} kg</td>
+            </tr>
+            <tr>
+                <th>Dimensions:</th>
+                <td>{{ tiktok_product.shipping.dimensions.length }} x {{ tiktok_product.shipping.dimensions.width }} x {{ tiktok_product.shipping.dimensions.height }} cm</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="info-section">
+        <h4>🔗 Metadata</h4>
+        <table>
+            <tr>
+                <th>Source:</th>
+                <td>{{ tiktok_product.metadata.source }}</td>
+            </tr>
+            <tr>
+                <th>Original Item ID:</th>
+                <td>{{ tiktok_product.metadata.original_item_id }}</td>
+            </tr>
+            <tr>
+                <th>Seller:</th>
+                <td>{{ tiktok_product.metadata.seller }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- JSON Preview -->
+    <div class="info-section">
+        <h4>📄 JSON Preview</h4>
+        <pre style="background: #1a1a2e; color: #00ff00; padding: 15px; border-radius: 8px; overflow-x: auto; max-height: 400px; font-size: 12px; line-height: 1.5;">
+{{ tiktok_product|safe|escape }}
+        </pre>
+    </div>
+</div>
+
+<div class="action-buttons">
+    <a href="{% url 'normalizer:index' %}" class="btn">⬅️ Back to Search</a>
+    <a href="{% url 'normalizer:product_detail' identifier %}" class="btn">📦 View Raw eBay Data</a>
+</div>
+{% endblock %}

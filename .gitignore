@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Django
+*.log
+*.pot
+*.pyc
+*.pyo
+*.mo
+*.sqlite3
+*.sqlite
+db.sqlite3
+db.sqlite3-journal
+/local_settings.py
+/media/
+/staticfiles/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Testing
+.coverage
+htmlcov/
+.tox/
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Uploads
+/media/
+/uploads/
+
+# Coverage
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# Secret keys
+*secret*
+*.pem
+*.key
+*.crt
+
+# Logs
+logs/
+*.log
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Docker
+*.pid
+*.pid.lock
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini

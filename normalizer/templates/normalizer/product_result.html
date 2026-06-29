@@ -1,0 +1,94 @@
+{% extends 'normalizer/base.html' %}
+
+{% block title %}Product Data - eBay to TikTok Normalizer{% endblock %}
+
+{% block content %}
+<h2>📦 Product Data from eBay</h2>
+
+<div class="product-details">
+    <div class="product-header">
+        <h3>{{ product.title }}</h3>
+        <div class="price">
+            💰 ${{ product.price.value|floatformat:2 }} {{ product.price.currency }}
+        </div>
+        <div class="source-info">
+            <small>Data source: {{ source|default:"eBay" }}</small>
+        </div>
+    </div>
+
+    <div class="product-info-grid">
+        <div class="info-section">
+            <h4>📋 Basic Information</h4>
+            <table>
+                <tr>
+                    <th>Item ID:</th>
+                    <td>{{ product.item_id }}</td>
+                </tr>
+                <tr>
+                    <th>Brand:</th>
+                    <td>{{ product.brand|default:"Not specified" }}</td>
+                </tr>
+                <tr>
+                    <th>Condition:</th>
+                    <td>{{ product.condition|default:"Not specified" }}</td>
+                </tr>
+                <tr>
+                    <th>Category:</th>
+                    <td>{{ product.category_name|default:"Not specified" }}</td>
+                </tr>
+                <tr>
+                    <th>Seller:</th>
+                    <td>{{ product.seller.username }}</td>
+                </tr>
+                <tr>
+                    <th>Quantity:</th>
+                    <td>{{ product.quantity|default:"N/A" }}</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="info-section">
+            <h4>🏷️ Attributes</h4>
+            {% if product.attributes %}
+                <table>
+                    {% for key, value in product.attributes.items %}
+                        <tr>
+                            <th>{{ key|title }}</th>
+                            <td>{{ value }}</td>
+                        </tr>
+                    {% endfor %}
+                </table>
+            {% else %}
+                <p>No attributes available</p>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if product.images %}
+        <div class="info-section">
+            <h4>🖼️ Images ({{ product.images|length }})</h4>
+            <div class="image-gallery">
+                {% for image in product.images %}
+                    <div class="image-item">
+                        <img src="{{ image }}" alt="Product image {{ forloop.counter }}" loading="lazy">
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    {% if product.description %}
+        <div class="info-section">
+            <h4>📝 Description</h4>
+            <div class="description">
+                {{ product.description|safe }}
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="action-buttons">
+        <a href="{% url 'normalizer:index' %}" class="btn">⬅️ Back to Search</a>
+        <a href="{% url 'normalizer:normalize_for_tiktok' product.item_id %}" class="btn btn-primary">✨ Normalize for TikTok</a>
+    </div>
+</div>
+{% endblock %}

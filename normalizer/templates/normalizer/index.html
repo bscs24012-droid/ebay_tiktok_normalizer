@@ -1,0 +1,53 @@
+{% extends 'normalizer/base.html' %}
+
+{% block title %}Home - eBay to TikTok Normalizer{% endblock %}
+
+{% block content %}
+<h2>🔄 Normalize eBay Products for TikTok Shop</h2>
+
+<p>Enter an eBay product URL, store URL, store name, or search term below.</p>
+
+{% if error %}
+    <div class="alert alert-error">
+        <strong>Error:</strong> {{ error }}
+        {% if suggestions %}
+            <br><small>{{ suggestions }}</small>
+        {% endif %}
+    </div>
+{% endif %}
+
+<form method="post" action="{% url 'normalizer:process_input' %}">
+    {% csrf_token %}
+    <div class="form-group">
+        <label for="ebay_url">eBay URL, Store Name, or Search Term:</label>
+        <input type="text" 
+               name="ebay_url" 
+               id="ebay_url" 
+               placeholder="https://www.ebay.com/itm/123456789 or apple or iphone 12"
+               value="{{ url|default:'' }}"
+               required>
+    </div>
+    <button type="submit">🔍 Process</button>
+</form>
+
+<div class="info-box">
+    <h3>📌 What You Can Enter:</h3>
+    <ul>
+        <li><strong>Product URL:</strong> https://www.ebay.com/itm/ITEM_ID</li>
+        <li><strong>Store URL:</strong> https://www.ebay.com/str/STORE_NAME</li>
+        <li><strong>Store Name:</strong> apple, nike, verizon, etc.</li>
+        <li><strong>Search Term:</strong> iphone 12, nike shoes, etc.</li>
+    </ul>
+</div>
+
+<div class="info-box">
+    <h3>📊 How It Works:</h3>
+    <ol>
+        <li>Enter your eBay URL, store name, or search term</li>
+        <li>System detects what you entered</li>
+        <li>Redirects to the appropriate view</li>
+        <li>Fetches product data from eBay API</li>
+        <li>Displays the results</li>
+    </ol>
+</div>
+{% endblock %}
